@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Razz Poker - Play Free Online Razz Tournament vs AI</title>
+    
+    <meta name="description" content="Play Razz Poker (7 Card Stud Lowball) online for free. Challenge advanced AI personalities in a realistic poker tournament. No download or login required. Runs directly in your browser.">
+    <meta name="keywords" content="razz poker, 7 card stud low, free poker game, poker ai, browser poker, offline poker, razz strategy, html5 game">
+    <meta name="author" content="Razz Poker">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://razz-poker-game.netlify.app/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://razz-poker-game.netlify.app/">
+    <meta property="og:title" content="Razz Poker - Free Browser Tournament">
+    <meta property="og:description" content="Master the art of lowball. Play a full Razz Poker tournament against 7 unique AI personalities. Smooth gameplay, realistic felt design, and instant action.">
+    <meta property="og:image" content="https://razz-poker-game.netlify.app/cover.jpg"> 
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://razz-poker-game.netlify.app/">
+    <meta name="twitter:title" content="Razz Poker - Play vs AI">
+    <meta name="twitter:description" content="Play Razz Poker online for free. Realistic physics, smart AI opponents, and no downloads.">
+    <meta name="twitter:image" content="https://razz-poker-game.netlify.app/cover.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Razz Poker Tournament AI",
+      "url": "https://razz-poker-game.netlify.app/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "description": "Play Razz Poker (7 Card Stud Lowball) online for free. Challenge advanced AI personalities in a realistic poker tournament.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f2b1d"> 
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="favicon.png"> 
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-hud">
+        <div class="game-branding">
+            <h1><span class="gold-text"></span></h1>
+        </div>
+    </header>
+
+    <main id="game-stage">
+        <div id="mesa-wrapper">
+            <div id="mesa">
+                <!-- Botão PWA movido para cá. Ele vai escalar junto com a mesa em telas pequenas -->
+                <button id="pwa-install-btn" title="Install Game">Instalar App ↓</button>
+
+                <div class="feltro-brand">RAZZ</div>
+                
+                <div id="pote-container">
+                    <div id="pote" class="pote-display">Pot: $0</div>
+                    <div id="game-status" class="status-text">Waiting to start...</div>
+                </div>
+
+                <div class="jogador-pos pos-1" id="jogador-1"></div> 
+                <div class="jogador-pos pos-2" id="jogador-2"></div>
+                <div class="jogador-pos pos-3" id="jogador-3"></div>
+                <div class="jogador-pos pos-4" id="jogador-4"></div>
+                <div class="jogador-pos pos-5" id="jogador-5"></div>
+                <div class="jogador-pos pos-6" id="jogador-6"></div>
+                <div class="jogador-pos pos-7" id="jogador-7"></div>
+                <div class="jogador-pos pos-8" id="jogador-8"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="bottom-hud">
+        <div class="player-stats-panel">
+            <div class="stat-box">
+                <span class="stat-label">Your Hand</span>
+                <span id="best-hand-display" class="stat-value">--</span>
+            </div>
+            
+            <div class="stat-divider"></div>
+
+            <div id="placar-torneio" class="chip-count-widget">
+                <div id="placar-toggle" class="chip-btn">
+                    <span class="icon">≡</span> 
+                    <span class="label">Chips</span>
+                </div>
+                <ol id="placar-lista" class="chip-list">
+                    <li><span class="placar-nome">You</span><span class="placar-saldo">$10,000</span></li>
+                </ol>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-box">
+                <span class="stat-label">Win Rate</span>
+                <span id="win-prob-display" class="stat-value highlight">--%</span>
+            </div>
+            
+            <div id="info-jogador" style="display:none;"></div> 
+        </div>
+
+        <div class="tournament-status-bar">
+            <div id="tournament-info" class="pill-info">Loading Tournament...</div>
+        </div>
+
+        <nav id="acoes-jogador" class="action-bar">
+            <button id="btn-fold" class="btn btn-fold" disabled>Fold</button>
+            <button id="btn-check-call" class="btn btn-call" disabled>Check</button>
+            <button id="btn-bet-raise" class="btn btn-raise" disabled>Bet</button>
+        </nav>
+        <button id="btn-restart" class="btn btn-restart" style="display:none;">Restart Tournament</button>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
